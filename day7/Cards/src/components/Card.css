@@ -1,0 +1,23 @@
+.card {
+  width: 220px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+  box-shadow: 0 0 10px #eee;
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.price {
+  color: green;
+  font-weight: bold;
+}
+
+.rating {
+  color: #555;
+}

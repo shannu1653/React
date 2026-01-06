@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tricolor Christmas Tree</title>
+
+<style>
+/* =====================
+   GLOBAL STYLES
+===================== */
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(to bottom, #000428, #004e92);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  margin-bottom: 10px;
+}
+
+/* =====================
+   TREE STRUCTURE
+===================== */
+.tree {
+  position: relative;
+}
+
+/* Star */
+.star {
+  font-size: 40px;
+  text-align: center;
+  animation: glow 1.5s infinite;
+}
+
+/* Tree layers */
+.layer {
+  width: 0;
+  height: 0;
+  margin: -30px auto;
+  border-left: 140px solid transparent;
+  border-right: 140px solid transparent;
+  border-bottom: 140px solid green;
+  position: relative;
+}
+
+/* Tricolor layers */
+.layer1 { border-bottom-color: saffron; }
+.layer2 { border-bottom-color: white; }
+.layer3 { border-bottom-color: green; }
+
+/* Decorations */
+.ball {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  position: absolute;
+  animation: blink 1s infinite alternate;
+}
+
+/* Trunk */
+.trunk {
+  width: 50px;
+  height: 60px;
+  background: brown;
+  margin: auto;
+  border-radius: 5px;
+}
+
+/* =====================
+   SNOW
+===================== */
+.snow {
+  position: fixed;
+  top: -10px;
+  color: white;
+  font-size: 14px;
+  animation: fall linear infinite;
+}
+
+/* =====================
+   ANIMATIONS
+===================== */
+@keyframes glow {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+@keyframes blink {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🇮🇳🎄 Tricolor Christmas Tree (Frontend)</h1>
+
+<div class="tree">
+  <div class="star">⭐</div>
+
+  <div class="layer layer1">
+    <div class="ball" style="top:40px; left:-20px; background:red;"></div>
+    <div class="ball" style="top:60px; right:-20px; background:blue;"></div>
+  </div>
+
+  <div class="layer layer2">
+    <div class="ball" style="top:50px; left:-30px; background:orange;"></div>
+    <div class="ball" style="top:70px; right:-30px; background:purple;"></div>
+  </div>
+
+  <div class="layer layer3">
+    <div class="ball" style="top:60px; left:-40px; background:yellow;"></div>
+    <div class="ball" style="top:80px; right:-40px; background:pink;"></div>
+  </div>
+
+  <div class="trunk"></div>
+</div>
+
+<script>
+/* =====================
+   SNOW GENERATOR
+===================== */
+function createSnow() {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.innerHTML = "❄";
+  snow.style.left = Math.random() * window.innerWidth + "px";
+  snow.style.animationDuration = Math.random() * 3 + 2 + "s";
+  snow.style.opacity = Math.random();
+  document.body.appendChild(snow);
+
+  setTimeout(() => {
+    snow.remove();
+  }, 5000);
+}
+
+setInterval(createSnow, 200);
+</script>
+
+</body>
+</html>
